@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T Mobile Visa Rewards - Value Calculator</title>
+  <style>
+    :root {
+      --magenta: #e20074;
+      --black: #111;
+      --white: #fff;
+      --gray: #f4f4f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #fff 0%, #ffe5f2 100%);
+      color: #111;
+      padding: 18px;
+    }
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      border: 1px solid #eee;
+    }
+    .header {
+      background: var(--magenta);
+      color: var(--white);
+      padding: 18px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .header p {
+      margin: 8px 0 0;
+      font-size: .92rem;
+      opacity: .95;
+    }
+    .section { padding: 16px; }
+    .card {
+      background: var(--gray);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: .95rem;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .hint {
+      font-size: .82rem;
+      color: #555;
+      margin-top: 5px;
+    }
+    .results {
+      display: grid;
+      gap: 12px;
+    }
+    .result-box {
+      background: #111;
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .result-label {
+      font-size: .9rem;
+      opacity: .9;
+      margin-bottom: 6px;
+    }
+    .result-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+    .mini {
+      font-size: .95rem;
+      color: #333;
+      line-height: 1.5;
+    }
+    .footer {
+      padding: 0 16px 18px;
+      color: #555;
+      font-size: .82rem;
+    }
+    .pill {
+      display: inline-block;
+      background: #ffd4e9;
+      color: #6e0037;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>T Mobile Visa Rewards - Value Calculator</h1>
+    </div>
+
+    <div class="section">
+      <div class="pill">Live calculator</div>
+      <div class="card">
+        <div class="field">
+          <label for="autopay">Autopay savings per month ($40 max)</label>
+          <input id="autopay" type="number" min="0" max="40" step="1" value="20" />
+          <div class="hint">Example: $20 monthly autopay discount</div>
+        </div>
+
+        <div class="field">
+          <label for="bill">Monthly bill amount</label>
+          <input id="bill" type="number" min="0" step="0.01" value="225" />
+          <div class="hint">Used to estimate extra rewards earned from the bill</div>
+        </div>
+
+        <div class="field">
+          <label for="tenure">T-Mobile tenure (years)</label>
+          <input id="tenure" type="number" min="0" step="1" value="5" />
+          <div class="hint">How many years the customer stays on the account</div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="result-box">
+          <div class="result-label">1-Year Autopay Savings</div>
+          <div class="result-value" id="annualAutopaySavings">$240</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">1-Year Bill Rewards (2%)</div>
+          <div class="result-value" id="annualBillRewards">$54</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">1-Year Total Savings</div>
+          <div class="result-value" id="annualTotalSavings">$294</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Autopay Savings Over Tenure</div>
+          <div class="result-value" id="autopaySavings">$1,200</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Estimated Bill Rewards Over Tenure (2%)</div>
+          <div class="result-value" id="billRewards">$270</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Total Possible Rewards Savings Over Tenure</div>
+          <div class="result-value" id="totalSavings">$1,470</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="pill">How it works</div>
+      <div class="card mini">
+        <div><strong>1-Year Autopay Savings</strong> = autopay amount × 12</div>
+        <div><strong>1-Year Bill Rewards</strong> = monthly bill × 2% × 12</div>
+        <div><strong>1-Year Total Savings</strong> = yearly autopay savings + yearly bill rewards</div>
+        <br />
+        <div><strong>Over-Tenure Autopay Savings</strong> = autopay amount × 12 × tenure</div>
+        <div><strong>Over-Tenure Bill Rewards</strong> = monthly bill × 2% × 12 × tenure</div>
+        <div><strong>Over-Tenure Total Savings</strong> = over-tenure autopay savings + over-tenure bill rewards</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      This version is made for easy phone use in Safari, Chrome, or any mobile browser.
+    </div>
+  </div>
+
+  <script>
+    const autopayInput = document.getElementById('autopay');
+    const billInput = document.getElementById('bill');
+    const tenureInput = document.getElementById('tenure');
+
+    const annualAutopaySavingsEl = document.getElementById('annualAutopaySavings');
+    const annualBillRewardsEl = document.getElementById('annualBillRewards');
+    const annualTotalSavingsEl = document.getElementById('annualTotalSavings');
+    const autopaySavingsEl = document.getElementById('autopaySavings');
+    const billRewardsEl = document.getElementById('billRewards');
+    const totalSavingsEl = document.getElementById('totalSavings');
+
+    function money(n) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(n);
+    }
+
+    function calculate() {
+      const autopay = Math.max(0, Math.min(40, Number(autopayInput.value) || 0));
+      const bill = Math.max(0, Number(billInput.value) || 0);
+      const tenure = Math.max(0, Number(tenureInput.value) || 0);
+
+      const annualAutopaySavings = autopay * 12;
+      const annualBillRewards = bill * 0.02 * 12;
+      const annualTotalSavings = annualAutopaySavings + annualBillRewards;
+
+      const autopaySavings = annualAutopaySavings * tenure;
+      const billRewards = annualBillRewards * tenure;
+      const totalSavings = autopaySavings + billRewards;
+
+      annualAutopaySavingsEl.textContent = money(annualAutopaySavings);
+      annualBillRewardsEl.textContent = money(annualBillRewards);
+      annualTotalSavingsEl.textContent = money(annualTotalSavings);
+      autopaySavingsEl.textContent = money(autopaySavings);
+      billRewardsEl.textContent = money(billRewards);
+      totalSavingsEl.textContent = money(totalSavings);
+    }
+
+    [autopayInput, billInput, tenureInput].forEach(el => {
+      el.addEventListener('input', calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
